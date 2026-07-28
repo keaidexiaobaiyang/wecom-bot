@@ -1,0 +1,2 @@
+# 企业微信智能机器人 - Python SDK 依赖
+wecom-aibot-python-sdk>=1.0.0
