@@ -1,4 +1,5 @@
 import asyncio
+import json
 
 from aibot import (
     WSClient,
@@ -6,14 +7,22 @@ from aibot import (
     EventType,
 )
 
-from config import (
-    BOT_ID,
-    SECRET,
-    HEARTBEAT_INTERVAL,
-    RECONNECT_INTERVAL,
-    MAX_RECONNECT_ATTEMPTS,
-    REQUEST_TIMEOUT,
-)
+# from config import (
+#     BOT_ID,
+#     SECRET,
+#     HEARTBEAT_INTERVAL,
+#     RECONNECT_INTERVAL,
+#     MAX_RECONNECT_ATTEMPTS,
+#     REQUEST_TIMEOUT,
+# )
+BOT_ID = "aibU9v47j1_VSoFUAwJQbOAAypSfz3jgaNp"
+SECRET = "IbIIx3P7DL1U9fW5s2qrUwugpoaWSthH3Eb5g6BE2RO"
+
+# ========== 可选配置 ==========
+HEARTBEAT_INTERVAL = 30000       # 心跳间隔（毫秒），默认30秒
+RECONNECT_INTERVAL = 1000        # 重连基础延迟（毫秒）
+MAX_RECONNECT_ATTEMPTS = -1      # 最大重连次数，-1 表示无限重连
+REQUEST_TIMEOUT = 10000          # 请求超时时间（毫秒）
 
 
 class WeWorkBot:
@@ -57,44 +66,68 @@ class WeWorkBot:
         # 收到消息事件
         @self.client.on("message")
         def on_message(frame):
-            print(f"收到消息: {frame}")
+            print(f"\n{'='*60}")
+            print(f"📩 收到消息 (通用):")
+            print(f"{'='*60}")
+            print(json.dumps(frame, indent=2, ensure_ascii=False))
 
         # 收到文本消息事件
         @self.client.on("message.text")
         def on_text_message(frame):
-            print(f"收到文本消息: {frame}")
+            print(f"\n{'='*60}")
+            print(f"💬 收到文本消息:")
+            print(f"{'='*60}")
+            print(json.dumps(frame, indent=2, ensure_ascii=False))
 
         # 收到图片消息事件
         @self.client.on("message.image")
         def on_image_message(frame):
-            print(f"收到图片消息: {frame}")
+            print(f"\n{'='*60}")
+            print(f"🖼️ 收到图片消息:")
+            print(f"{'='*60}")
+            print(json.dumps(frame, indent=2, ensure_ascii=False))
 
         # 收到文件消息事件
         @self.client.on("message.file")
         def on_file_message(frame):
-            print(f"收到文件消息: {frame}")
+            print(f"\n{'='*60}")
+            print(f"📎 收到文件消息:")
+            print(f"{'='*60}")
+            print(json.dumps(frame, indent=2, ensure_ascii=False))
 
         # 收到语音消息事件
         @self.client.on("message.voice")
         def on_voice_message(frame):
-            print(f"收到语音消息: {frame}")
+            print(f"\n{'='*60}")
+            print(f"🎤 收到语音消息:")
+            print(f"{'='*60}")
+            print(json.dumps(frame, indent=2, ensure_ascii=False))
 
         # 收到图文混排消息事件
         @self.client.on("message.mixed")
         def on_mixed_message(frame):
-            print(f"收到图文混排消息: {frame}")
+            print(f"\n{'='*60}")
+            print(f"📰 收到图文混排消息:")
+            print(f"{'='*60}")
+            print(json.dumps(frame, indent=2, ensure_ascii=False))
 
 
         #---事件回调---
         # 通用事件处理
         @self.client.on("event")
         def on_event(frame):
-            print(f"收到事件: {frame}")
+            print(f"\n{'='*60}")
+            print(f"📢 收到事件:")
+            print(f"{'='*60}")
+            print(json.dumps(frame, indent=2, ensure_ascii=False))
 
         # 用户进入会话事件
         @self.client.on(f"event.{EventType.EnterChat}")
         def on_user_join(frame):
-            print(f"用户进入会话: {frame}")
+            print(f"\n{'='*60}")
+            print(f"👋 用户进入会话:")
+            print(f"{'='*60}")
+            print(json.dumps(frame, indent=2, ensure_ascii=False))
 
     async def start(self):
         """启动机器人客户端"""
