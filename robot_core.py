@@ -1,16 +1,19 @@
+import asyncio
+
 from aibot import (
     WSClient,
     WSClientOptions,
-    DefaultLogger,
     EventType,
 )
 
-BOT_ID = "your_bot_id"
-SECRET = "your_secret"
-HEARTBEAT_INTERVAL = 30000 
-RECONNECT_INTERVAL = 1000
-MAX_RECONNECT_ATTEMPTS = 5
-REQUEST_TIMEOUT = 5000
+from config import (
+    BOT_ID,
+    SECRET,
+    HEARTBEAT_INTERVAL,
+    RECONNECT_INTERVAL,
+    MAX_RECONNECT_ATTEMPTS,
+    REQUEST_TIMEOUT,
+)
 
 
 class WeWorkBot:
@@ -50,7 +53,6 @@ class WeWorkBot:
             print(f"连接断开，原因: {reason}")
 
         
-
         # ---消息事件---
         # 收到消息事件
         @self.client.on("message")
@@ -58,8 +60,56 @@ class WeWorkBot:
             print(f"收到消息: {frame}")
 
         # 收到文本消息事件
-        @self.client.on("text_message")
+        @self.client.on("message.text")
         def on_text_message(frame):
             print(f"收到文本消息: {frame}")
 
-        
+        # 收到图片消息事件
+        @self.client.on("message.image")
+        def on_image_message(frame):
+            print(f"收到图片消息: {frame}")
+
+        # 收到文件消息事件
+        @self.client.on("message.file")
+        def on_file_message(frame):
+            print(f"收到文件消息: {frame}")
+
+        # 收到语音消息事件
+        @self.client.on("message.voice")
+        def on_voice_message(frame):
+            print(f"收到语音消息: {frame}")
+
+        # 收到图文混排消息事件
+        @self.client.on("message.mixed")
+        def on_mixed_message(frame):
+            print(f"收到图文混排消息: {frame}")
+
+
+        #---事件回调---
+        # 通用事件处理
+        @self.client.on("event")
+        def on_event(frame):
+            print(f"收到事件: {frame}")
+
+        # 用户进入会话事件
+        @self.client.on(f"event.{EventType.EnterChat}")
+        def on_user_join(frame):
+            print(f"用户进入会话: {frame}")
+
+    async def start(self):
+        """启动机器人客户端"""
+        await self.client.connect()
+
+async def main():
+    """主程序入口"""
+    bot = WeWorkBot()
+    print("启动机器人客户端...")
+    await bot.start()
+        # 在这里可以添加其他逻辑，例如发送消息、处理事件等
+    while True:
+        await asyncio.sleep(1)  # 保持运行
+
+if __name__ == "__main__":
+    asyncio.run(main())
+
+
